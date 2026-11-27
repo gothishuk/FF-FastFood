@@ -1,0 +1,40 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Мои заказы — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="page-head page-head--compact page-head--split">
+    <div>
+      <h1 class="page-title">Мои заказы</h1>
+      <p class="page-subtitle">История и текущие заказы</p>
+    </div>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button class="text-link text-button" type="submit">Выйти</button>
+    </form>
+  </section>
+
+  {% if orders %}
+    <div class="orders-list">
+      {% for order in orders %}
+        <a class="order-row" href="{% url 'order_detail' order.id %}">
+          <div class="order-row__main">
+            <strong>Заказ №{{ order.id }}</strong>
+            <span>{{ order.created_at|date:"d.m.Y, H:i" }}</span>
+          </div>
+          <span class="status status--{{ order.status }}">{{ order.get_status_display }}</span>
+          <span class="order-row__count">{{ order.items.count }} позиции</span>
+          <strong class="order-row__total">{{ order.total|floatformat:0 }} ₽</strong>
+          <span class="order-row__arrow">→</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-state__icon" aria-hidden="true">🛍️</span>
+      <h2>Заказов пока нет</h2>
+      <p>Соберите первый заказ — меню уже ждёт.</p>
+      <a class="button" href="{% url 'menu' %}">В меню</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

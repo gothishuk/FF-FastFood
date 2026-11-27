@@ -1,0 +1,47 @@
+{% extends 'myapp/base.html' %}
+{% block title %}О нас — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="about-hero">
+    <span class="eyebrow">О нас</span>
+    <h1>Любимая еда — ближе, чем кажется.</h1>
+    <p>FF — это сеть ресторанов быстрого питания, где простые ингредиенты
+      превращаются в понятную и вкусную еду. Мы готовим после заказа, следим
+      за качеством и не заставляем ждать.</p>
+  </section>
+</div>
+
+<div class="ticker" aria-hidden="true"></div>
+
+<div class="container">
+  <section class="stats-grid">
+    <div class="stat"><strong>4</strong><span>категории</span></div>
+    <div class="stat"><strong>16</strong><span>позиций в меню</span></div>
+    <div class="stat"><strong>30–45</strong><span>минут доставка</span></div>
+    <div class="stat"><strong>8-800</strong><span>линия поддержки</span></div>
+  </section>
+
+  <section class="section section--compact">
+    <div class="section-head">
+      <h2 class="section-title section-title--small">Наши принципы</h2>
+    </div>
+    <div class="values-grid">
+      <article class="value-card">
+        <span class="value-number">01</span>
+        <h3>Готовим после заказа</h3>
+        <p>Не держим еду под лампой.</p>
+      </article>
+      <article class="value-card">
+        <span class="value-number">02</span>
+        <h3>Понятный состав</h3>
+        <p>Без лишних ингредиентов.</p>
+      </article>
+      <article class="value-card">
+        <span class="value-number">03</span>
+        <h3>Ценим время</h3>
+        <p>Быстрая доставка и самовывоз.</p>
+      </article>
+    </div>
+  </section>
+</div>
+{% endblock %}

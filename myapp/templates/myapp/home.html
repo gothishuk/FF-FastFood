@@ -1,0 +1,84 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+{% block title %}FF Fast Food — вкус рядом{% endblock %}
+{% block content %}
+<div class="ticker" aria-hidden="true"></div>
+
+<div class="container">
+  <section class="section section--first" id="new">
+    <div class="section-head">
+      <h1 class="section-title">Новинки</h1>
+      <a class="text-link" href="{% url 'menu' %}">Всё меню ↗</a>
+    </div>
+    <div class="product-grid">
+      {% for product in new_products %}
+        {% include 'myapp/partials/product_card.html' with product=product %}
+      {% empty %}
+        <p class="empty-note">Скоро здесь появятся новинки.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="section-head">
+      <h2 class="section-title">Меню</h2>
+    </div>
+    {% for category in categories %}
+      {% if category.products.all %}
+        <div class="category-block" id="{{ category.slug }}">
+          <h3>{{ category.name }}</h3>
+          <div class="product-grid">
+            {% for product in category.products.all %}
+              {% include 'myapp/partials/product_card.html' with product=product %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% empty %}
+      <p class="empty-note">Добавьте категории и товары через админку.</p>
+    {% endfor %}
+  </section>
+
+  <section class="section" id="promos">
+    <div class="section-head">
+      <h2 class="section-title">Акции</h2>
+      <a class="text-link" href="{% url 'promos' %}">Все акции →</a>
+    </div>
+    <div class="promo-grid">
+      <a class="promo-card" href="{% url 'promos' %}">
+        <img src="{% static 'myapp/images/promo/promo_burgers.png' %}"
+             alt="Два бургера по цене одного" loading="lazy">
+      </a>
+      <a class="promo-card" href="{% url 'promos' %}">
+        <img src="{% static 'myapp/images/promo/promo_nuggets.png' %}"
+             alt="Пять наггетсов за 120 рублей" loading="lazy">
+      </a>
+      <a class="promo-card" href="{% url 'promos' %}">
+        <img src="{% static 'myapp/images/promo/promo_lemonade.png' %}"
+             alt="Лимонад за 150 рублей" loading="lazy">
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="restaurants">
+    <div class="section-head">
+      <h2 class="section-title">Рестораны</h2>
+    </div>
+    <div class="map-frame">
+      <img src="{% static 'myapp/images/map.png' %}" alt="Карта ресторанов FF">
+    </div>
+    <p class="caption">Пример расположения ресторанов в Москве</p>
+  </section>
+
+  <section class="section" id="about">
+    <div class="about-grid">
+      <h2 class="section-title">О нас</h2>
+      <div class="about-text">
+        <p>FF — место, где любимая еда становится ещё ближе. Готовим с заботой,
+          выбираем понятные ингредиенты и ценим каждую минуту вашего времени.</p>
+        <a class="button" href="{% url 'menu' %}">Выбрать что-нибудь вкусное</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

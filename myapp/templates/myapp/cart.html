@@ -1,0 +1,86 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Корзина — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="page-head page-head--compact">
+    <h1 class="page-title">Корзина</h1>
+    <p class="page-subtitle">{{ items|length }} позиции · {{ cart.items_count }} товара</p>
+  </section>
+
+  {% if items %}
+    <div class="cart-layout">
+      <div class="cart-items">
+        {% for item in items %}
+          <article class="cart-row">
+            <a class="cart-row__media" href="{% url 'product_detail' item.product.id %}">
+              {% if item.product.image %}
+                <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">
+              {% else %}
+                <span class="product-emoji">{{ item.product.emoji }}</span>
+              {% endif %}
+            </a>
+            <div class="cart-row__info">
+              <h3><a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a></h3>
+              <p>{{ item.product.description }}</p>
+            </div>
+            <form class="cart-row__qty qty-form" method="post"
+                  action="{% url 'cart_update' item.id %}">
+              {% csrf_token %}
+              <button type="submit" name="quantity"
+                      value="{{ item.quantity|add:'-1' }}" aria-label="Уменьшить">−</button>
+              <span class="qty-value">{{ item.quantity }}</span>
+              <button type="submit" name="quantity"
+                      value="{{ item.quantity|add:'1' }}" aria-label="Увеличить">+</button>
+            </form>
+            <div class="cart-row__price">{{ item.subtotal|floatformat:0 }} ₽</div>
+            <form class="cart-row__remove" method="post"
+                  action="{% url 'cart_remove' item.id %}">
+              {% csrf_token %}
+              <button type="submit" aria-label="Удалить">×</button>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+
+      <aside class="cart-summary">
+        <h2>Итого</h2>
+        <div class="summary-row"><span>Товары</span><strong>{{ subtotal|floatformat:0 }} ₽</strong></div>
+        <div class="summary-row"><span>Доставка</span><strong>Бесплатно</strong></div>
+        {% if discount %}
+          <div class="summary-row"><span>Скидка {{ promo_code }}</span><strong>−{{ discount|floatformat:0 }} ₽</strong></div>
+        {% endif %}
+        <div class="summary-line"></div>
+        <div class="summary-row summary-total"><span>К оплате</span><strong>{{ payable|floatformat:0 }} ₽</strong></div>
+        <form class="promo-form" method="post" action="{% url 'apply_promo' %}">
+          {% csrf_token %}
+          <label for="promo">Промокод</label>
+          <div class="promo-line">
+            <input id="promo" name="promo" value="{{ promo_code }}"
+                   placeholder="Введите промокод" autocomplete="off">
+            <button class="button button--small" type="submit">Применить</button>
+          </div>
+        </form>
+        <a class="button summary-button" href="{% url 'checkout' %}">Оформить заказ</a>
+      </aside>
+    </div>
+
+    <section class="section section--compact">
+      <div class="section-head">
+        <h2 class="section-title section-title--small">Добавить к заказу</h2>
+      </div>
+      <div class="product-grid">
+        {% for product in recommended %}
+          {% include 'myapp/partials/product_card.html' with product=product %}
+        {% endfor %}
+      </div>
+    </section>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-state__icon" aria-hidden="true">🛒</span>
+      <h2>В корзине пока пусто</h2>
+      <p>Посмотрите меню — там точно найдётся что-то вкусное.</p>
+      <a class="button" href="{% url 'menu' %}">В меню</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

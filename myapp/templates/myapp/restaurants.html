@@ -1,0 +1,39 @@
+﻿{% extends 'myapp/base.html' %}
+{% load static %}
+{% block title %}Рестораны — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="page-head">
+    <h1 class="page-title">Рестораны</h1>
+    <p class="page-subtitle">Найдите ближайшую точку или закажите доставку</p>
+  </section>
+
+  <div class="map-frame">
+    <img src="{% static 'myapp/images/map.png' %}" alt="Карта ресторанов FF">
+  </div>
+  <p class="caption">Пример расположения ресторанов в Москве</p>
+
+  <div class="address-grid">
+    <article class="address-card">
+      <h3>Москва, ул. Тверская, 12</h3>
+      <p>10:00–23:00 · доставка и самовывоз</p>
+      <span class="address-arrow">→</span>
+    </article>
+    <article class="address-card">
+      <h3>Москва, ул. Арбат, 24</h3>
+      <p>10:00–22:00 · доставка и самовывоз</p>
+      <span class="address-arrow">→</span>
+    </article>
+    <article class="address-card">
+      <h3>Москва, Ленинградский пр-т, 8</h3>
+      <p>09:00–23:00 · самовывоз</p>
+      <span class="address-arrow">→</span>
+    </article>
+    <article class="address-card">
+      <h3>Москва, ул. Мясницкая, 15</h3>
+      <p>10:00–22:00 · доставка</p>
+      <span class="address-arrow">→</span>
+    </article>
+  </div>
+</div>
+{% endblock %}

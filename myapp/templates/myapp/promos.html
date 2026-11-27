@@ -1,0 +1,52 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+{% block title %}Акции — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="page-head page-head--split">
+    <div>
+      <h1 class="page-title">Акции</h1>
+      <p class="page-subtitle">Выгодные наборы и хиты недели</p>
+    </div>
+    <a class="text-link" href="{% url 'menu' %}">Всё меню ↗</a>
+  </section>
+
+  <div class="promo-grid promo-grid--page">
+    <a class="promo-card" href="{% url 'menu' %}">
+      <img src="{% static 'myapp/images/promo/promo_burgers.png' %}"
+           alt="Два бургера по цене одного">
+    </a>
+    <a class="promo-card" href="{% url 'menu' %}">
+      <img src="{% static 'myapp/images/promo/promo_nuggets.png' %}"
+           alt="Пять наггетсов за 120 рублей">
+    </a>
+    <a class="promo-card" href="{% url 'menu' %}">
+      <img src="{% static 'myapp/images/promo/promo_lemonade.png' %}"
+           alt="Лимонад за 150 рублей">
+    </a>
+  </div>
+
+  <section class="section section--compact">
+    <div class="section-head">
+      <h2 class="section-title section-title--small">Как это работает</h2>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-number">01</span>
+        <h3>Выберите акцию</h3>
+        <p>Добавьте товары из акции в корзину.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-number">02</span>
+        <h3>Оформите заказ</h3>
+        <p>Укажите адрес и подтвердите заказ.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-number">03</span>
+        <h3>Заберите или ждите</h3>
+        <p>Самовывоз или доставка 30–45 минут.</p>
+      </article>
+    </div>
+  </section>
+</div>
+{% endblock %}

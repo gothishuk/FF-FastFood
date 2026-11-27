@@ -1,0 +1,63 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Оформление заказа — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="page-head page-head--compact">
+    <h1 class="page-title">Оформление заказа</h1>
+    <div class="steps">
+      <a href="{% url 'cart' %}">1. Корзина</a>
+      <span class="is-active">2. Оформление</span>
+      <span>3. Готово</span>
+    </div>
+  </section>
+
+  <div class="checkout-layout">
+    <form class="checkout-form" method="post">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="field">
+          <label for="customer_name">Имя получателя</label>
+          <input id="customer_name" name="customer_name" required
+                 value="{{ request.POST.customer_name|default:request.user.get_full_name }}"
+                 placeholder="Ваше имя">
+        </div>
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" required
+                 value="{{ request.POST.phone|default:'' }}"
+                 placeholder="+7 900 000-00-00">
+        </div>
+        <div class="field field--full">
+          <label for="address">Адрес доставки</label>
+          <input id="address" name="address" required
+                 value="{{ request.POST.address|default:'' }}"
+                 placeholder="Город, улица, дом, квартира">
+        </div>
+        <div class="field field--full">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" rows="3"
+                    placeholder="Домофон, подъезд, пожелания">{{ request.POST.comment }}</textarea>
+        </div>
+      </div>
+      <button class="button checkout-submit" type="submit">Подтвердить заказ</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с условиями обработки данных.</p>
+    </form>
+
+    <aside class="order-summary">
+      <h2>Ваш заказ</h2>
+      {% for item in items %}
+        <div class="summary-row">
+          <span>{{ item.product.name }} × {{ item.quantity }}</span>
+          <strong>{{ item.subtotal|floatformat:0 }} ₽</strong>
+        </div>
+      {% endfor %}
+      {% if discount %}
+        <div class="summary-row"><span>Скидка {{ promo_code }}</span><strong>−{{ discount|floatformat:0 }} ₽</strong></div>
+      {% endif %}
+      <div class="summary-line"></div>
+      <div class="summary-row summary-total"><span>Итого</span><strong>{{ payable|floatformat:0 }} ₽</strong></div>
+      <p class="summary-note">Оплата при получении заказа</p>
+    </aside>
+  </div>
+</div>
+{% endblock %}

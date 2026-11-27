@@ -1,0 +1,60 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Заказ №{{ order.id }} — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <a class="back-link" href="{% url 'orders' %}">← Мои заказы</a>
+  <section class="page-head page-head--compact">
+    <div class="order-title-line">
+      <h1 class="page-title">Заказ №{{ order.id }}</h1>
+      <span class="status status--{{ order.status }}">{{ order.get_status_display }}</span>
+      <span class="order-date">{{ order.created_at|date:"d.m.Y, H:i" }}</span>
+    </div>
+  </section>
+
+  {% if order.status != 'cancelled' %}
+    <div class="timeline">
+      <div class="timeline-step {% if order.status_step >= 0 %}is-done{% endif %}">
+        <span class="timeline-dot"></span><span>Новый</span>
+      </div>
+      <div class="timeline-step {% if order.status_step >= 1 %}is-done{% endif %}">
+        <span class="timeline-dot"></span><span>Подтверждён</span>
+      </div>
+      <div class="timeline-step {% if order.status_step >= 2 %}is-done{% endif %}">
+        <span class="timeline-dot"></span><span>Готовится</span>
+      </div>
+      <div class="timeline-step {% if order.status_step >= 3 %}is-done{% endif %}">
+        <span class="timeline-dot"></span><span>В доставке</span>
+      </div>
+      <div class="timeline-step {% if order.status_step >= 4 %}is-done{% endif %}">
+        <span class="timeline-dot"></span><span>Выполнен</span>
+      </div>
+    </div>
+  {% else %}
+    <p class="notice">Заказ отменён. Если это ошибка — свяжитесь с нами по телефону 8-800-000-00.</p>
+  {% endif %}
+
+  <div class="order-detail-grid">
+    <section class="surface-card">
+      <h2>Состав заказа</h2>
+      {% for item in order.items.all %}
+        <div class="summary-row">
+          <span>{{ item.product_name }} × {{ item.quantity }}</span>
+          <strong>{{ item.subtotal|floatformat:0 }} ₽</strong>
+        </div>
+      {% endfor %}
+      <div class="summary-line"></div>
+      <div class="summary-row summary-total"><span>Итого</span><strong>{{ order.total|floatformat:0 }} ₽</strong></div>
+    </section>
+
+    <section class="surface-card surface-card--white">
+      <h2>Доставка</h2>
+      <div class="delivery-row"><span>Получатель</span><strong>{{ order.customer_name }}</strong></div>
+      <div class="delivery-row"><span>Телефон</span><strong>{{ order.phone }}</strong></div>
+      <div class="delivery-row"><span>Адрес</span><strong>{{ order.address }}</strong></div>
+      {% if order.comment %}
+        <div class="delivery-row"><span>Комментарий</span><strong>{{ order.comment }}</strong></div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

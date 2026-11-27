@@ -1,0 +1,52 @@
+{% extends 'myapp/base.html' %}
+{% block title %}{{ product.name }} — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumbs" aria-label="Хлебные крошки">
+    <a href="{% url 'menu' %}">Меню</a>
+    <span>/</span>
+    <a href="{% url 'menu' %}#{{ product.category.slug }}">{{ product.category.name }}</a>
+    <span>/</span>
+    <span>{{ product.name }}</span>
+  </nav>
+
+  <section class="product-hero">
+    <div class="product-image">
+      {% if product.image %}
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+      {% else %}
+        <span class="product-emoji product-emoji--large">{{ product.emoji }}</span>
+      {% endif %}
+    </div>
+    <div class="product-details">
+      <span class="eyebrow">{{ product.category.name }}</span>
+      <h1>{{ product.name }}</h1>
+      <p class="product-description">{{ product.description }}</p>
+      <div class="product-price">{{ product.price|floatformat:0 }} ₽</div>
+      <form class="buy-row" method="post" action="{% url 'cart_add' product.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <div class="qty">
+          <button type="button" data-step="-1" aria-label="Уменьшить">−</button>
+          <input type="number" name="quantity" value="1" min="1" max="99"
+                 aria-label="Количество">
+          <button type="button" data-step="1" aria-label="Увеличить">+</button>
+        </div>
+        <button class="button buy-button" type="submit">В корзину</button>
+      </form>
+      <p class="product-note">Доставка 30–45 минут · самовывоз через 15 минут</p>
+    </div>
+  </section>
+
+  <section class="section section--compact">
+    <div class="section-head">
+      <h2 class="section-title section-title--small">Похожие товары</h2>
+    </div>
+    <div class="product-grid">
+      {% for item in similar %}
+        {% include 'myapp/partials/product_card.html' with product=item %}
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

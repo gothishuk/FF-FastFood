@@ -1,0 +1,38 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Меню — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="page-head">
+    <h1 class="page-title">Меню</h1>
+    <p class="page-subtitle">16 позиций · 4 категории · готовим после заказа</p>
+    <div class="chips">
+      {% for category in categories %}
+        <a class="chip {% if forloop.first %}is-active{% endif %}"
+           href="#{{ category.slug }}">{{ category.name }}</a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="menu-categories">
+    {% for category in categories %}
+      {% if category.products.all %}
+        <div class="category-block" id="{{ category.slug }}">
+          <h3>{{ category.name }}</h3>
+          <div class="product-grid">
+            {% for product in category.products.all %}
+              {% include 'myapp/partials/product_card.html' with product=product %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% empty %}
+      <p class="empty-note">Добавьте категории и товары через админку.</p>
+    {% endfor %}
+  </div>
+
+  <div class="cta-band">
+    <p>Не нашли любимое? Загляните в акции.</p>
+    <a class="button" href="{% url 'promos' %}">Смотреть акции</a>
+  </div>
+</div>
+{% endblock %}

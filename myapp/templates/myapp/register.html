@@ -1,0 +1,40 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Регистрация — FF Fast Food{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-left">
+    <form class="auth-form" method="post" novalidate>
+      {% csrf_token %}
+      <span class="eyebrow">FF Fast Food</span>
+      <h1>Регистрация</h1>
+      {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">Имя пользователя</label>
+        {{ form.username }}
+        {% for error in form.username.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      </div>
+      <div class="field">
+        <label for="{{ form.password1.id_for_label }}">Пароль</label>
+        {{ form.password1 }}
+        {% if form.password1.help_text %}<small class="help">{{ form.password1.help_text|safe }}</small>{% endif %}
+        {% for error in form.password1.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      </div>
+      <div class="field">
+        <label for="{{ form.password2.id_for_label }}">Подтверждение пароля</label>
+        {{ form.password2 }}
+        {% for error in form.password2.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      </div>
+      <button class="button auth-submit" type="submit">Зарегистрироваться</button>
+      <p class="auth-bottom">Уже есть аккаунт?
+        <a href="{% url 'login' %}">Войти</a></p>
+    </form>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-panel__logo">FF.</div>
+    <p class="auth-panel__quote">Один аккаунт —<br>все заказы.</p>
+    <p class="auth-panel__text">Корзина, история и повтор заказа в пару кликов.</p>
+  </div>
+</section>
+{% endblock %}

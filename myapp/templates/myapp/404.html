@@ -1,0 +1,12 @@
+{% extends 'myapp/base.html' %}
+{% block title %}404 — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="error-page">
+    <div class="error-code">404</div>
+    <h1>Такой страницы нет</h1>
+    <p>Возможно, ссылка устарела. Вернитесь в меню — там всё на месте.</p>
+    <a class="button" href="{% url 'menu' %}">В меню</a>
+  </section>
+</div>
+{% endblock %}

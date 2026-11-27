@@ -1,0 +1,20 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Заказ оформлен — FF Fast Food{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="success-card">
+    <span class="success-check" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"
+        fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    </span>
+    <h1>Заказ оформлен</h1>
+    <p class="success-number">Заказ №{{ order.pk }}</p>
+    <p class="success-text">Мы уже начали готовить. Статус заказа можно смотреть
+      в личном кабинете.</p>
+    <div class="success-actions">
+      <a class="button" href="{% url 'orders' %}">Мои заказы</a>
+      <a class="button button--ghost" href="{% url 'menu' %}">В меню</a>
+    </div>
+  </section>
+</div>
+{% endblock %}
